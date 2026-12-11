@@ -4,6 +4,7 @@
   "version": "1.0",
   "name": "Hardcore Toggle",
   "description": "Toggle the visual style of your hearts with a keybind.",
+  "icon": "assets/hardcore_toggle/icon.png",
   "authors": ["rolano"],
   "contact": {"sources": "https://github.com/AdminDDM/hardcore-toggle"},
   "license": "MIT",
