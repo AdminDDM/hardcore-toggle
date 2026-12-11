@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "hardcore_toggle",
+  "version": "1.0",
+  "name": "Hardcore Toggle",
+  "description": "Toggle the visual style of your hearts with a keybind.",
+  "authors": ["rolano"],
+  "contact": {"sources": "https://github.com/AdminDDM/hardcore-toggle"},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {"client": ["io.github.rolano.hardcoretoggle.HardcoreToggle"]},
+  "mixins": ["hardcore_toggle.mixins.json"],
+  "depends": {"fabricloader": ">=0.19.3", "minecraft": "26.1.2", "java": ">=25", "fabric-api": "*"}
+}
