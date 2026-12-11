@@ -1,0 +1,5 @@
+Manifest-Version: 1.0
+FMLCorePlugin: io.github.rolano.hardcoretoggle.ForgeCore
+FMLCorePluginContainsFMLMod: true
+ForceLoadAsMod: true
+

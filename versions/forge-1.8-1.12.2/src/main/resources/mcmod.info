@@ -1,0 +1,11 @@
+[
+  {
+    "modid": "hardcore_toggle",
+    "name": "Hardcore Toggle",
+    "description": "Toggle the visual style of the health bar.",
+    "version": "1.0",
+    "authorList": ["rolano"],
+    "logoFile": "assets/hardcore_toggle/icon.png",
+    "clientSideOnly": true
+  }
+]

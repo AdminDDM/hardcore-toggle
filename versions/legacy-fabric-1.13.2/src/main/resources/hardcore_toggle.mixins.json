@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "io.github.rolano.hardcoretoggle.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "OptionsMixin",
+    "GuiMixin",
+    "ClientMixin",
+    "LanguageMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

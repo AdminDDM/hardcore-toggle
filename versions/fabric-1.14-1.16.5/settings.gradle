@@ -1,0 +1,13 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+rootProject.name = 'hardcore-toggle'
+
+['1.14.4', '1.15.2', '1.16.5'].each { mc ->
+    include("mc${mc.replace('.', '_')}")
+    project(":mc${mc.replace('.', '_')}").projectDir = file("versions/$mc")
+}

@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "io.github.rolano.hardcoretoggle.mixin",
+  "compatibilityLevel": "JAVA_16",
+  "client": ["GuiMixin", "OptionsMixin", "MinecraftMixin", "ClientLanguageMixin"],
+  "injectors": {"defaultRequire": 1}
+}

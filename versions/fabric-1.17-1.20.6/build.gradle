@@ -1,0 +1,33 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.17.21'
+}
+
+group = 'io.github.rolano'
+version = '1.0'
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.19.3'
+}
+
+loom {
+    mixin.useLegacyMixinAp = false
+}
+
+base {
+    archivesName = 'hardcore-toggle'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 16
+}
+
+jar {
+    from('LICENSE')
+}
+
+tasks.named('remapJar') {
+    archiveFileName = 'hardcore-toggle-1.0-mc-1.17-1.20.6.jar'
+}

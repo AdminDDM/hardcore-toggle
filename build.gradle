@@ -23,6 +23,6 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 jar {
-    archiveFileName = 'hardcore-toggle-1.0-mc26.1.2.jar'
+    archiveFileName = 'hardcore-toggle-1.0-mc26.1-26.1.2.jar'
     from('LICENSE')
 }
