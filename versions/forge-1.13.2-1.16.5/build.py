@@ -18,7 +18,7 @@ parser.add_argument("--out", type=Path, default=root / "dist")
 args = parser.parse_args()
 version = args.family
 families = {
-    "1.13.2": ("[1.13.2]", "[25,26)", "1.13.2", "net.minecraft.client.gui.GuiIngame", "func_194807_n", "()V"),
+    "1.13.2": ("[1.13.2]", "[25,26)", "1.13.2", "net.minecraftforge.client.GuiIngameForge", "renderHealth", "(II)V"),
     "1.14.4": ("[1.14.2,1.14.5)", "[26,29)", "1.14.2-1.14.4", "net.minecraftforge.client.ForgeIngameGui", "renderHealth", "(II)V"),
     "1.15.2": ("[1.15,1.15.3)", "[29,32)", "1.15-1.15.2", "net.minecraftforge.client.gui.ForgeIngameGui", "renderHealth", "(II)V"),
     "1.16.5": ("[1.16.1,1.16.6)", "[32,37)", "1.16.1-1.16.5", "net.minecraftforge.client.gui.ForgeIngameGui", "renderHealth", "(IILcom/mojang/blaze3d/matrix/MatrixStack;)V"),

@@ -23,13 +23,13 @@ hardcore-toggle-1.0-mc1.14-1.14.4.jar
   Loader: Fabric
   Minecraft: 1.14, 1.14.1, 1.14.2, 1.14.3, 1.14.4
   Requirements: Fabric Loader; Java 8 for these releases.
-  Checks: Graphical 1.14.4 client loaded, Mixins and English control label verified under the real Fabric loader; adjacent binary checks passed.
+  Checks: The exact JAR was tested in a survival world on Fabric Loader 0.19.3 / Minecraft 1.14.4: native H switched normal hearts to Hardcore and back, and the world-specific preference was written and cleared. Other targets passed client ABI checks.
 
 hardcore-toggle-1.0-mc1.15-1.15.2.jar
   Loader: Fabric
   Minecraft: 1.15, 1.15.1, 1.15.2
   Requirements: Fabric Loader; Java 8 for these releases.
-  Checks: Real Fabric loader verified mixin injection and English control label in 1.15.2; adjacent binary checks passed. No completed in-world check on this family.
+  Checks: The exact JAR was tested in a survival world on Fabric Loader 0.19.3 / Minecraft 1.15.2: native H switched normal hearts to Hardcore and back, and the world-specific preference was written and cleared. Other targets passed client ABI checks.
 
 hardcore-toggle-1.0-mc1.16-1.16.5.jar
   Loader: Fabric
@@ -71,19 +71,19 @@ hardcore-toggle-1.0-mc1.13.2-forge.jar
   Loader: Forge
   Minecraft: 1.13.2
   Requirements: Forge for the selected Minecraft version; Java 8. No additional mods. Forge versions verified: 25.0.223.
-  Checks: Actual Forge 25.0.223 / Minecraft 1.13.2 loaded, joined a local survival world and rendered the normal HUD. The exact packaged renderer transformation and Minecraft SRG linkage were verified; the in-world hotkey reversal was not confirmed.
+  Checks: Corrected Forge visual renderer. Tested the exact JAR on Minecraft 1.13.2 / Forge 25.0.223, connecting to an unmodded vanilla server. Native H changed normal hearts to Hardcore and back (exact masks 1320, 1040, 1320; before and after revert identical); scoped setting written and cleared.
 
 hardcore-toggle-1.0-mc1.14.2-1.14.4-forge.jar
   Loader: Forge
   Minecraft: 1.14.2, 1.14.3, 1.14.4
   Requirements: Forge for the selected Minecraft version; Java 8. No additional mods. Forge versions verified: 26.0.63 / 27.0.60 / 28.2.26.
-  Checks: Exact HUD transformation and Minecraft SRG linkage verified for all three releases. Not tested in-world.
+  Checks: Actual Forge 28.2.26 / Minecraft 1.14.4 graphical survival world: real H key showed ordinary → hardcore → ordinary hearts; exact HUD mask restoration and local world preference write/removal verified. Packaged coremod transform and Minecraft SRG linkage verified for all three releases.
 
 hardcore-toggle-1.0-mc1.15-1.15.2-forge.jar
   Loader: Forge
   Minecraft: 1.15, 1.15.1, 1.15.2
   Requirements: Forge for the selected Minecraft version; Java 8. No additional mods. Forge versions verified: 29.0.4 / 30.0.51 / 31.2.57.
-  Checks: Exact HUD transformation and Minecraft SRG linkage verified for all three releases. Not tested in-world.
+  Checks: Actual Forge 31.2.57 / Minecraft 1.15.2 graphical survival world: real H key showed ordinary → hardcore → ordinary hearts; exact HUD mask restoration and local world preference write/removal verified. Packaged coremod transform and Minecraft SRG linkage verified for all three releases.
 
 hardcore-toggle-1.0-mc1.16.1-1.16.5-forge.jar
   Loader: Forge
@@ -95,13 +95,13 @@ hardcore-toggle-1.0-mc1.17.1-forge.jar
   Loader: Forge
   Minecraft: 1.17.1
   Requirements: Forge 37.1.1 and Java 16.
-  Checks: Exact release builds and Forge HUD bytecode verified against every listed loader artifact; Java bytecode/metadata verified, graphical check not completed.
+  Checks: Exact Forge 37.1.1 + Java 16 runtime loaded all four mixins and tested the exact JAR in-world on Minecraft 1.17.1 after joining a vanilla server through the multiplayer menu. H switched normal hearts → hardcore hearts → normal; screenshot pixel check and scoped config set/clear verified.
 
 hardcore-toggle-1.0-mc1.18-1.20.4-forge.jar
   Loader: Forge
   Minecraft: 1.18, 1.18.1, 1.18.2, 1.19, 1.19.1, 1.19.2, 1.19.3, 1.19.4, 1.20, 1.20.1, 1.20.2, 1.20.3, 1.20.4
   Requirements: Forge for the matching release and Java 17.
-  Checks: Exact release builds and Forge HUD bytecode verified against every listed loader artifact; all 13 produced byte-identical mod classes. Exact grouped JAR tested in-world on Forge 49.2.13 / Minecraft 1.20.4 with a vanilla server: real H input normal hearts → hardcore hearts → normal; screenshot pixel check and scoped config set/clear verified. On early NeoForged 47.1.106 (1.20.1), the equivalent 1.20.1-targeted build with identical mod classes passed patched-client ABI and loader startup; it started the integrated server, but the toggle was not tested there.
+  Checks: Exact release builds and Forge HUD bytecode verified against every listed loader artifact; all 13 produced byte-identical mod classes. Exact grouped JAR tested in-world on Forge 49.2.13 / Minecraft 1.20.4 with a vanilla server: real H input normal hearts → hardcore hearts → normal; screenshot pixel check and scoped config set/clear verified. The exact same JAR was also tested on NeoForged 47.1.106 / Minecraft 1.20.1 against an unmodded vanilla server; the H key switched normal hearts to Hardcore and back, and the server-specific setting was written and cleared.
   Also supports: NeoForge on 1.20.1
 
 hardcore-toggle-1.0-mc1.20.6-forge.jar
@@ -150,7 +150,7 @@ hardcore-toggle-1.0-mc1.20.5-1.21.8-neoforge.jar
   Loader: NeoForge
   Minecraft: 1.20.5, 1.20.6, 1.21, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8
   Requirements: Java 21; matching NeoForge; no Fabric API (1.20.5, 1.21.2, 1.21.6 and 1.21.7 have beta builds).
-  Checks: Production NeoForge 21.8.57 in Minecraft 1.21.8: exact JAR loaded an ordinary survival world and a real H press selected Hardcore heart style and saved the per-world setting; second press was correctly ignored on the death screen after a slime killed the test player. Static client ABI checked on all eleven listed versions.
+  Checks: Production NeoForge 21.8.57 in Minecraft 1.21.8: real H holds in an ordinary survival world switched normal hearts to Hardcore and back. Screenshot and saved scope write/clear verified. Static client ABI checked on all eleven listed versions.
 
 hardcore-toggle-1.0-mc1.21.9-1.21.11-neoforge.jar
   Loader: NeoForge
