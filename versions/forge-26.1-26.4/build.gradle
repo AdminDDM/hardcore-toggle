@@ -1,0 +1,77 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+def variants = [
+    classic: [minecraft: '26.1.2', forge: '64.1.6', loaderRange: '[62,)', forgeRange: '[62,65)', minecraftRange: '[26.1,26.1.2]', jarRange: '26.1-26.1.2', hud: 'Gui'],
+    current: [minecraft: '26.2', forge: '65.1.7', loaderRange: '[65,)', forgeRange: '[65,68)', minecraftRange: '[26.2,26.4]', jarRange: '26.2-26.4', hud: 'Hud']
+]
+def target = providers.gradleProperty('target').getOrElse('classic')
+def variant = variants[target]
+if (variant == null) {
+    throw new GradleException('Use -Ptarget=classic or -Ptarget=current')
+}
+
+version = '1.0'
+group = 'io.github.rolano'
+base.archivesName = "hardcore-toggle-${version}-mc${variant.jarRange}-forge"
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+minecraft {
+    runs {
+        register('client')
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${variant.minecraft}-${variant.forge}")
+    compileOnly 'org.spongepowered:mixin:0.8.7'
+}
+
+def generatedJava = layout.buildDirectory.dir("generated/hardcore-toggle/${target}/java")
+tasks.register('generateVariantSources', Sync) {
+    from('src/main/java') {
+        exclude "**/${variant.hud == 'Gui' ? 'Hud' : 'Gui'}Mixin.java"
+        if (variant.hud == 'Hud') {
+            filesMatching('**/HardcoreToggle.java') {
+                filter { it.replace('client.screen == null', 'client.gui.screen() == null') }
+            }
+        }
+    }
+    into generatedJava
+}
+
+sourceSets.main.java.setSrcDirs([generatedJava])
+tasks.named('compileJava', JavaCompile) {
+    dependsOn tasks.named('generateVariantSources')
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('processResources', ProcessResources) {
+    inputs.property('variant', variant)
+    filesMatching(['META-INF/mods.toml', 'hardcore_toggle.mixins.json']) {
+        filter {
+            it.replace('@FORGE@', variant.forgeRange)
+                    .replace('@LOADER@', variant.loaderRange)
+                    .replace('@MINECRAFT@', variant.minecraftRange)
+                    .replace('@HUD@', variant.hud)
+        }
+    }
+}
+
+tasks.named('jar', Jar) {
+    archiveVersion = ''
+    from 'LICENSE'
+    manifest.attributes('MixinConfigs': 'hardcore_toggle.mixins.json')
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}

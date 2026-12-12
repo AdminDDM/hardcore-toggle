@@ -1,0 +1,18 @@
+modLoader="javafml"
+loaderVersion="LOADER_VERSION"
+license="MIT"
+
+[[mods]]
+modId="hardcore_toggle"
+version="1.0"
+displayName="Hardcore Toggle"
+logoFile="assets/hardcore_toggle/icon.png"
+authors="rolano"
+description="Toggle the visual style of your hearts with a keybind."
+
+[[dependencies.hardcore_toggle]]
+modId="minecraft"
+mandatory=true
+versionRange="MINECRAFT_VERSION"
+ordering="NONE"
+side="BOTH"
