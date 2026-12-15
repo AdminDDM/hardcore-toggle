@@ -1,3 +1,5 @@
+<img align="right" src="src/main/resources/assets/hardcore_toggle/icon.png" width="64" alt="Hardcore Toggle mod icon">
+
 # Hardcore Toggle
 
 Hardcore Toggle lets you switch between regular and Hardcore hearts in Minecraft with one key. Show Hardcore hearts in Survival or switch back to regular hearts in a Hardcore world. It only changes how the hearts look, so your health, difficulty, and game mode stay the same.
